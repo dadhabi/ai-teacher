@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 方向问诊 · 4 轮 16 题</title>
+<meta name="description" content="4 轮 16 道选择题，找到适合你的 AI 方向：主推方向、30 天路线、变现路径与止损线。">
+<style>
+  :root{
+    --bg:#F5F1E8; --card:#FFFFFF; --ink:#1B2430; --muted:#5F6B7A; --line:#E4DDD0;
+    --accent:#C2410C; --accent-soft:#FFF1E6; --teal:#0F766E; --gold:#FFF7E6; --gold-line:#EBCB93;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+  .kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.25;margin:0 0 14px;letter-spacing:.01em}
+  h2{font-size:21px;line-height:1.4;margin:0 0 18px}
+  h3{font-size:16px;margin:0 0 10px}
+  p{margin:0 0 12px}
+  .sub{color:var(--muted);font-size:16px}
+  .meta{color:var(--muted);font-size:13px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin:0 0 16px;box-shadow:0 1px 0 rgba(27,36,48,.03)}
+  .btn{appearance:none;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .08s ease,opacity .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{opacity:.92}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 18px;font-size:14px;font-weight:600}
+  .hero{padding:26px 2px 10px}
+  .hero .btn{margin-top:8px}
+
+  /* quiz */
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .step{font-size:13px;color:var(--muted);margin:0}
+  .progress{height:6px;background:#E9E2D5;border-radius:99px;overflow:hidden;margin:0 0 22px}
+  .progress > i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .options{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:#FCFAF5;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font-size:16px;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.5;transition:border-color .12s ease,background .12s ease}
+  .opt:hover{border-color:#D6C7B2;background:#fff}
+  .opt .key{flex:0 0 28px;height:28px;border-radius:8px;background:#EFE8DA;color:#6B5A45;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .round-hint{font-size:12px;color:var(--muted)}
+
+  /* result */
+  .result-top{background:linear-gradient(160deg,#FFF6EA 0%,#FFFFFF 70%);border-color:#EFD9BC}
+  .result-top .label{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;margin:0 0 6px}
+  .result-top .dir{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1.25;margin:0 0 4px}
+  .result-top .score{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .reason{font-size:15px;color:#33404E;margin:0 0 14px}
+  .first{background:#fff;border:1px dashed #E3C9A8;border-radius:12px;padding:12px 14px;font-size:15px}
+  .first b{display:block;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-bottom:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+  .chips li{font-size:12.5px;background:#F1ECE2;color:#4A5563;border-radius:999px;padding:4px 10px}
+  .route{margin:0;padding:0 0 0 20px;font-size:15px}
+  .route li{margin-bottom:6px}
+  .list{margin:0;padding:0 0 0 20px;font-size:15px}
+  .list li{margin-bottom:6px}
+  .rank{list-style:none;margin:0;padding:0}
+  .rank li{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:center;margin-bottom:9px;font-size:14px}
+  .rank .bar{grid-column:1 / -1;height:6px;border-radius:99px;background:#EEE8DC;overflow:hidden;margin-top:-4px}
+  .rank .bar i{display:block;height:100%;border-radius:99px;background:#D7C4A8}
+  .rank li.top1 .bar i{background:var(--accent)}
+  .rank li.top1{font-weight:700}
+  .rank .sc{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .rank li.top1 .sc{color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr;gap:16px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#1B2430;color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s ease}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* sponsor */
+  .sponsor{background:var(--gold);border:1px solid var(--gold-line);border-radius:var(--radius);padding:18px 18px 14px;margin:6px 0 16px}
+  .sponsor .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#8A5A12;background:#FBE3B8;border-radius:6px;padding:2px 8px;margin:0 0 8px}
+  .sponsor h3{font-size:17px;margin:0 0 12px}
+  .course{background:#fff;border:1px solid #F0E2C8;border-radius:14px;padding:14px 15px;margin-bottom:10px;position:relative}
+  .course.match{border-color:#D98A3A;box-shadow:0 0 0 2px rgba(217,138,58,.15)}
+  .course .pick{position:absolute;top:-10px;right:12px;background:#C2410C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+  .course h4{margin:0 0 4px;font-size:16px}
+  .course p{margin:0 0 4px;font-size:14px;color:#3C4654}
+  .course .fit{color:var(--muted);font-size:13px}
+  .sponsor .contact{font-size:14px;margin:10px 0 6px}
+  .sponsor .fine{font-size:12px;color:#7A6A55;margin:0}
+  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:26px}
+  @media (min-width:560px){ .two{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero" id="hero">
+    <p class="kicker">AI 方向问诊</p>
+    <h1>4 轮 16 题，<br>找到适合你的 AI 方向</h1>
+    <p class="sub">想找副业、想靠 AI 赚钱或创业、想学 AI 却不知道从哪下手？凭第一反应答完 16 道选择题，约 3–4 分钟，得到一份主推方向、30 天路线和止损线。</p>
+    <button class="btn primary" id="startBtn" type="button">开始测评</button>
+    <p class="meta">不承诺收益 · 结果只是起点假设，不是测评结论</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="topbar">
+      <p class="step" id="stepLabel"></p>
+      <span class="round-hint" id="roundHint"></span>
+    </div>
+    <div class="card">
+      <h2 id="qTitle"></h2>
+      <div class="options" id="options"></div>
+      <div class="quiz-foot">
+        <button class="btn ghost" id="backBtn" type="button" hidden>上一题</button>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card result-top">
+      <p class="label">主推方向</p>
+      <p class="dir" id="topDir"></p>
+      <p class="score" id="topScore"></p>
+      <p class="reason" id="topReason"></p>
+      <div class="first"><b>今晚第一步</b><span id="topFirst"></span></div>
+    </div>
+
+    <div class="card">
+      <h3>你的画像</h3>
+      <ul class="chips" id="profileChips"></ul>
+    </div>
+
+    <div class="card">
+      <h3>方向得分</h3>
+      <ul class="rank" id="rankList"></ul>
+    </div>
+
+    <div class="card">
+      <h3>30 天路线</h3>
+      <ol class="route" id="routeList"></ol>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>变现路径</h3>
+        <ol class="list" id="moneyList"></ol>
+      </div>
+      <div class="card">
+        <h3>风险与止损</h3>
+        <ul class="list" id="riskList"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>备选方向</h3>
+      <p id="backupText"></p>
+    </div>
+
+    <aside class="sponsor" id="sponsor" hidden>
+      <span class="tag">推广</span>
+      <h3>进阶服务（可选，与上方测评结果分开）</h3>
+      <p class="fine">只有在你主动想了解培训、咨询或企业落地时再看；课程匹配不影响方向结果。</p>
+      <div id="courses"></div>
+      <p class="contact" id="contactLine"></p>
+      <p class="fine">课程由第三方提供，内容与报名方式以课程方说明为准；本测评不承诺学习或收益结果，未成年人请勿购买付费课程。</p>
+    </aside>
+
+    <div class="actions">
+      <button class="btn primary" id="copyBtn" type="button">复制我的结果</button>
+      <button class="btn ghost" id="againBtn" type="button">重新测一次</button>
+    </div>
+  </section>
+
+  <footer>AI 方向问诊 · 单文件离线可用 · 4 轮 16 题</footer>
+</main>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ====== 可改配置：推广位（与 references/ai-direction-quiz.md 文末同步） ====== */
+const SPONSOR = {
+  enabled: true,
+  contact: "直接回复发给你这份测评的人",
+  courses: [
+    {
+      id: "ai",
+      badge: "个人 · 系统学习",
+      name: "王小龙 · AI 课程",
+      desc: "系统入门 AI，把工具用到工作和副业里。",
+      fit: "适合：个人学习、副业起步、想从零把 AI 用起来的人"
+    },
+    {
+      id: "corp",
+      badge: "企业 · 一对一私教",
+      name: "王小龙 · 企业 AI 私教课程",
+      desc: "结合你的业务，一对一梳理 AI 能落地的环节。",
+      fit: "适合：老板、管理者、业务负责人，想带团队用 AI 提效"
+    },
+    {
+      id: "mkt",
+      badge: "营销 · 获客转化",
+      name: "王小龙 · 营销课",
+      desc: "用 AI 做内容营销、获客和转化。",
+      fit: "适合：想靠内容获客、卖产品服务、提升转化的个人和商家"
+    },
+    {
+      id: "traffic",
+      badge: "流量 · 选题起号",
+      name: "王小龙 · 流量课",
+      desc: "用 AI 找选题、做内容结构，把账号流量做起来。",
+      fit: "适合：账号没流量、想学选题和起号打法的创作者与商家"
+    }
+  ]
+};
+
+/* ====== 方向库 ====== */
+const DIRECTIONS = {
+  A: { name: "口播IP号",
+    fit: "愿意露脸或出声、能稳定输出、想慢慢做个人 IP 的人",
+    first: "用手机拍一条 30 秒口播：开头一句钩子，中间一个例子，结尾一个动作。",
+    route: ["第 1 周：定一个窄题（如 AI 剪辑新手），拍 3 条 30 秒口播",
+            "第 2 周：每天发 1 条，只改开头三秒，对比 3 秒留存",
+            "第 3–4 周：把数据最好的一条扩成 3 条系列",
+            "第 30 天检查：单条最高播放比第 1 周翻倍"],
+    money: ["0–1000 粉：只攒作品，不接单", "1000 粉后：接同领域口播剪辑、代写脚本小单", "数据稳定后：带货、商单或轻量课程"],
+    risk: "前 30 条涨粉慢，容易断更；选题太宽会让算法不知道推给谁",
+    stop: "更新 20 条、第 30 天单条最高播放仍低于 300，停更复盘一次再决定" },
+  B: { name: "图文矩阵号",
+    fit: "擅长写、不想露脸、预算为零也能起步的人",
+    first: "找一篇 900 字以上的长文，用 AI 拆成 3 篇 300 字以内的小稿，改写后存草稿箱。",
+    route: ["第 1 周：产出 3 篇改写稿并发布，目标 1 篇阅读过 500",
+            "第 2 周：固定窄题，每天 1 篇共 5 篇，目标出现第一条评论或收藏",
+            "第 3–4 周：把留言最多的一篇扩成 5 篇小系列",
+            "第 30 天检查：单篇最高阅读是否翻倍"],
+    money: ["前 1000 粉不接单，只积累可截图作品", "有 3 篇数据好的稿后，做代写、改写图文报价单", "把改写流程做成模板包或小课（先看平台规则）"],
+    risk: "同质化严重，选题太宽没人记住；纯搬运会被判重复",
+    stop: "发满 20 篇、第 30 天单篇最高阅读仍不足 300，转备选方向" },
+  C: { name: "AI接单服务",
+    fit: "想尽快见到第一笔钱、愿意沟通、能拿出手几件样片的人",
+    first: "做 3 条样片（剪辑、字幕、封面、文案任选），写一页报价单发给 10 个潜在客户。",
+    route: ["第 1 周：定 1 项服务（如口播剪辑加字幕），做 3 条样片",
+            "第 2 周：列 30 个本地商家或博主名单，逐个私信或上门",
+            "第 3–4 周：接 2 单低价练手，收集评价和前后对比",
+            "第 30 天检查：是否收到 1 笔付款或 3 个明确意向"],
+    money: ["单次交付：口播剪辑、字幕、封面、文案按条报价", "月度包：每月固定条数，提前收定金", "转介绍：每单交付要一句好评或一个转介绍"],
+    risk: "低价内卷，容易只卖时间；需求没确认就开工会反复返工",
+    stop: "联系满 30 个客户、第 30 天仍无 1 单成交，调整服务或回到备选" },
+  D: { name: "工具教程号",
+    fit: "爱研究工具、愿意持续输出、想靠知识积累变现的人",
+    first: "挑一个你刚学会的 AI 工具，录一条 40 秒教程，只讲一个能马上用的功能。",
+    route: ["第 1 周：每周测 1 个工具，输出 1 条教程", "第 2 周：固定栏目名和封面模板，连发 3 条",
+            "第 3–4 周：整理评论区问题，做成第 4–5 条", "第 30 天检查：是否攒到 5 个常被问的问题"],
+    money: ["先做免费教程积累信任", "再出工具清单、模板包等轻量付费品", "稳定后做陪跑或小班"],
+    risk: "工具更新快，追热点会累；没有实操演示没人信",
+    stop: "更新 12 条、第 30 天单条平均播放仍不过 300，换选题或转教程加服务" },
+  E: { name: "行业+AI",
+    fit: "有某个行业经验或客户资源，想把 AI 用到熟行里的人",
+    first: "给一个老客户或老同事做一个 AI 提效小样例，比如用 AI 整理会议纪要或出报价单。",
+    route: ["第 1 周：列出你行业里最耗时的 3 件事，选 1 件用 AI 试做",
+            "第 2 周：把过程整理成一页案例，发给 10 个同行或客户",
+            "第 3–4 周：给 1 个客户免费或低价试点，收集结果",
+            "第 30 天检查：是否拿到 1 个付费意向"],
+    money: ["给现有客户加一项 AI 提效服务并提价", "做行业小课或咨询", "按项目收顾问费"],
+    risk: "脱离老本行去追热点会失去优势；过度承诺效果会翻车",
+    stop: "试点 1 个月没有客户愿意付费，回到老本行做内容获客" },
+  F: { name: "矩阵批量号",
+    fit: "有预算、能扛风险、想做多个账号批量试方向的人",
+    first: "先用最小成本跑通 1 个账号 7 天，再考虑复制。",
+    route: ["第 1 周：选 1 个方向，1 个账号发 7 条", "第 2 周：只保留数据最好的 1 个方向，再开第 2 个号",
+            "第 3–4 周：建立素材库和发布清单，控制单人成本", "第 30 天检查：单号是否跑出 1 条过 1000 播放"],
+    money: ["流量分成、带货佣金", "矩阵号出线索卖给服务方", "跑通后做账号或内容资产出售（遵守平台规则）"],
+    risk: "平台对同质化、搬运、批量剪辑有规则限制；账号矩阵成本容易失控",
+    stop: "连续 30 天、3 个号都没跑出 1 条过 1000 播放，收缩回单号" },
+  G: { name: "AI自动化工具",
+    fit: "爱折腾技术、能扛长线、想做可复制产品的人",
+    first: "写一个只解决你自己麻烦的小工具或工作流，录 30 秒演示。",
+    route: ["第 1 周：选 1 个你自己的重复劳动，用 AI 自动化", "第 2 周：做出最小可用版本，自己每天用",
+            "第 3–4 周：找 3 个同类用户试用，收反馈", "第 30 天检查：是否有 3 个人愿意继续用或付费"],
+    money: ["定制、接单做工作流", "工具订阅或买断", "把搭建过程做成教程"],
+    risk: "周期长，容易一上来做大产品；技术自嗨没人用",
+    stop: "做出可用版本后 30 天内没有 3 个真实用户，回到小需求重做" },
+  H: { name: "老客户升级",
+    fit: "已有客户、渠道或圈子，想把 AI 加进现有生意的人",
+    first: "列出手上 10 个老客户，写一句“AI 能帮你省哪一步”的方案发给 3 个。",
+    route: ["第 1 周：盘点现有服务，选 1 个环节用 AI 提效", "第 2 周：给 3 个老客户做演示或试用",
+            "第 3–4 周：把新服务写进报价单，收 1 单", "第 30 天检查：是否完成 1 单加购或提价"],
+    money: ["在现有服务里加 AI 交付项并提价", "老客户转介绍", "按年或按项目打包"],
+    risk: "交付质量不稳会伤老关系；一次别加太多新东西",
+    stop: "发了 10 个老客户、30 天内没有 1 个愿意试用，先回去打磨现有服务" }
+};
+const ORDER = ["A", "B", "C", "D", "E", "F", "G", "H"];
+
+/* ====== 题库（与 references/ai-direction-quiz.md、scripts/quiz_score.py 完全一致） ====== */
+const ROUNDS = ["现状", "能力与经历", "目标与野心", "习惯与资源"];
+const QUESTIONS = [
+  { q: 1, round: 0, dim: "时间", title: "每周能稳定拿出多少时间？", options: [
+    ["A", "5 小时以内", { "B": 2, "C": 1 }],
+    ["B", "6–15 小时", { "A": 1, "C": 2, "B": 1 }],
+    ["C", "16 小时以上", { "A": 2, "D": 1, "G": 1, "H": 1 }]] },
+  { q: 2, round: 0, dim: "预算", title: "能拿来试错的启动预算？", options: [
+    ["A", "一分钱不想花", { "B": 2, "A": 1, "D": 1 }],
+    ["B", "500 元以内", { "C": 1, "A": 1, "E": 1 }],
+    ["C", "2000 元以上", { "F": 2, "G": 1, "H": 1 }]] },
+  { q: 3, round: 0, dim: "镜头", title: "面对镜头的意愿？", options: [
+    ["A", "愿意露脸口播", { "A": 3, "D": 1 }],
+    ["B", "只愿出声或露手录屏", { "C": 2, "D": 1, "A": 1 }],
+    ["C", "完全不想露脸也不想出声", { "B": 3, "G": 1, "F": 1 }]] },
+  { q: 4, round: 0, dim: "设备", title: "手上的设备和投入意愿？", options: [
+    ["A", "只有一部手机", { "B": 2, "A": 1 }],
+    ["B", "有电脑，会用基础软件", { "B": 1, "C": 1, "D": 1 }],
+    ["C", "有电脑，还愿意买麦、灯、布置场地", { "A": 2, "D": 1, "F": 1 }]] },
+  { q: 5, round: 1, dim: "擅长", title: "你本来就擅长哪件事？", options: [
+    ["A", "写东西、整理资料", { "B": 2, "D": 1, "A": 1 }],
+    ["B", "聊天、讲道理、共情", { "A": 2, "D": 1, "H": 1 }],
+    ["C", "折腾软件、工具、写点代码", { "G": 3, "D": 1, "C": 1 }],
+    ["D", "有某个行业经验或客户资源", { "E": 3, "H": 2, "C": 1 }]] },
+  { q: 6, round: 1, dim: "内容经历", title: "以前做过内容吗？", options: [
+    ["A", "从没发过", { "B": 2, "C": 1, "A": 1 }],
+    ["B", "发过，但断更了", { "A": 1, "D": 1, "B": 1 }],
+    ["C", "做过账号，有几千粉", { "A": 2, "D": 2, "F": 1 }]] },
+  { q: 7, round: 1, dim: "谈客户", title: "跟客户打交道、谈钱这件事？", options: [
+    ["A", "不想直接面对客户", { "B": 2, "D": 2, "G": 1 }],
+    ["B", "能线上聊，不想电话或见面", { "B": 1, "C": 1, "D": 1 }],
+    ["C", "愿意见客户、当面谈价", { "C": 2, "E": 2, "H": 2 }]] },
+  { q: 8, round: 1, dim: "输出偏好", title: "哪种输出方式你最舒服？", options: [
+    ["A", "写图文", { "B": 2, "D": 1, "E": 1 }],
+    ["B", "出镜或剪视频", { "A": 2, "C": 1, "D": 1 }],
+    ["C", "搭流程、做表、写提示词", { "G": 3, "C": 1, "D": 1 }],
+    ["D", "对人讲方案、做培训", { "E": 2, "H": 1, "D": 1 }]] },
+  { q: 9, round: 2, dim: "目标", title: "你的第一目标？", options: [
+    ["A", "尽快见到第一笔钱", { "C": 3, "E": 2, "H": 1 }],
+    ["B", "做个人 IP，慢慢积累", { "A": 2, "D": 2, "B": 1 }],
+    ["C", "做能放大的产品或生意", { "G": 2, "F": 2, "H": 1 }]] },
+  { q: 10, round: 2, dim: "抗风险", title: "能扛多久没有收入？", options: [
+    ["A", "一个月内没反馈就撤", { "C": 2, "E": 1, "B": 1 }],
+    ["B", "3–6 个月", { "A": 1, "D": 1, "G": 1 }],
+    ["C", "一年以上", { "G": 2, "F": 2, "D": 1 }]] },
+  { q: 11, round: 2, dim: "收入预期", title: "每月想先赚到多少？", options: [
+    ["A", "先不赚钱，练手为主", { "B": 1, "D": 2, "A": 1 }],
+    ["B", "1000–3000 元补贴收入", { "C": 2, "E": 1, "H": 1 }],
+    ["C", "5000 元以上，或当成生意做", { "F": 2, "G": 1, "H": 1 }]] },
+  { q: 12, round: 2, dim: "三个月后", title: "三个月后最想看到什么？", options: [
+    ["A", "一批作品和粉丝", { "A": 2, "D": 1, "B": 1 }],
+    ["B", "稳定的客户订单", { "C": 2, "E": 1, "H": 2 }],
+    ["C", "能自动跑的产品或流程", { "G": 2, "F": 2, "D": 1 }]] },
+  { q: 13, round: 3, dim: "学习", title: "你更愿意怎么学？", options: [
+    ["A", "照着步骤做，最好有人带", { "A": 1, "C": 1, "E": 1 }],
+    ["B", "自己琢磨、拆解", { "G": 1, "B": 1, "D": 1 }],
+    ["C", "边接单边学，在实战里练", { "C": 2, "H": 1, "E": 1 }]] },
+  { q: 14, round: 3, dim: "资产", title: "现在手里已经有什么？", options: [
+    ["A", "有账号或作品", { "A": 2, "B": 1, "D": 1 }],
+    ["B", "有客户、渠道或圈子", { "H": 2, "E": 2, "C": 1 }],
+    ["C", "什么都没有，从零开始", { "B": 1, "C": 1, "A": 1 }]] },
+  { q: 15, round: 3, dim: "长期意愿", title: "哪种事你愿意长期干下去？", options: [
+    ["A", "对镜头讲观点", { "A": 2, "D": 1 }],
+    ["B", "写字、做图、排版", { "B": 2, "D": 1 }],
+    ["C", "研究工具、搭流程", { "G": 2, "C": 1 }],
+    ["D", "跟人打交道、做服务", { "C": 2, "E": 2, "H": 2 }]] },
+  { q: 16, round: 3, dim: "工具熟练度", title: "现在用 AI 工具到什么程度？", options: [
+    ["A", "只会用现成的 AI 聊天", { "B": 1, "C": 1 }],
+    ["B", "愿意学新工具，照着教程搭", { "D": 2, "G": 1, "C": 1 }],
+    ["C", "已经会写脚本、做插件或搭工作流", { "G": 3, "D": 1, "F": 1 }]] }
+];
+
+/* ====== 计分（与 scripts/quiz_score.py 同权重同排序） ====== */
+function evaluate(letters) {
+  const scores = {}; ORDER.forEach(k => scores[k] = 0);
+  const profile = [];
+  QUESTIONS.forEach((q, i) => {
+    const letter = letters[i];
+    const opt = q.options.find(o => o[0] === letter);
+    if (!opt) throw new Error("Q" + q.q + " 无选项 " + letter);
+    Object.keys(opt[2]).forEach(k => { scores[k] += opt[2][k]; });
+    profile.push({ q: q.q, dim: q.dim, answer: letter, label: opt[1] });
+  });
+  const ranking = ORDER.map(k => ({ id: k, name: DIRECTIONS[k].name, score: scores[k] }))
+    .sort((a, b) => (b.score - a.score) || (ORDER.indexOf(a.id) - ORDER.indexOf(b.id)));
+  return { answers: letters.join(","), profile: profile, ranking: ranking, top: ranking[0], runnerUp: ranking[1] };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { evaluate: evaluate, QUESTIONS: QUESTIONS, DIRECTIONS: DIRECTIONS, SPONSOR: SPONSOR };
+}
+
+/* ====== 页面交互 ====== */
+if (typeof document !== "undefined") {
+  (function () {
+    const $ = id => document.getElementById(id);
+    let idx = 0, answers = [], lastResult = null;
+
+    function show(section) {
+      ["hero", "quiz", "result"].forEach(id => { $(id).hidden = id !== section; });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      $("stepLabel").textContent = "第 " + (idx + 1) + " / " + QUESTIONS.length + " 题 · " + q.dim;
+      $("roundHint").textContent = "第 " + (q.round + 1) + " 轮 · " + ROUNDS[q.round];
+      $("bar").style.width = ((idx) / QUESTIONS.length * 100) + "%";
+      $("qTitle").textContent = q.title;
+      const box = $("options");
+      box.innerHTML = "";
+      q.options.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.innerHTML = '<span class="key">' + o[0] + "</span><span>" + o[1] + "</span>";
+        b.addEventListener("click", () => choose(o[0]));
+        box.appendChild(b);
+      });
+      $("backBtn").hidden = idx === 0;
+    }
+
+    function choose(letter) {
+      answers[idx] = letter;
+      if (idx < QUESTIONS.length - 1) { idx += 1; renderQuestion(); }
+      else { finish(); }
+    }
+
+    function finish() {
+      $("bar").style.width = "100%";
+      lastResult = evaluate(answers.slice(0, QUESTIONS.length));
+      renderResult(lastResult);
+      show("result");
+    }
+
+    function renderResult(res) {
+      const top = res.top, dir = DIRECTIONS[top.id];
+      $("topDir").textContent = "方向 " + top.id + " · " + top.name;
+      $("topScore").textContent = "得分 " + top.score + " · 8 个方向中排第 1";
+      $("topReason").textContent = "你的选择是：" + res.profile.slice(0, 3).map(p => p.label).join("、") +
+        "。这套条件最省力的起步是「" + top.name + "」：" + dir.fit + "。";
+      $("topFirst").textContent = dir.first;
+
+      $("profileChips").innerHTML = res.profile.map(p =>
+        "<li>" + p.dim + "：" + p.label + "</li>").join("");
+
+      const max = Math.max.apply(null, res.ranking.map(r => r.score)) || 1;
+      $("rankList").innerHTML = res.ranking.map((r, i) =>
+        '<li class="' + (i === 0 ? "top1" : "") + '"><span>' + (i + 1) + ". 方向 " + r.id + " · " + r.name +
+        '</span><span class="sc">' + r.score + ' 分</span><span class="bar"><i style="width:' +
+        Math.round(r.score / max * 100) + '%"></i></span></li>').join("");
+
+      $("routeList").innerHTML = dir.route.map(x => "<li>" + x + "</li>").join("");
+      $("moneyList").innerHTML = dir.money.map(x => "<li>" + x + "</li>").join("");
+      $("riskList").innerHTML = "<li>不承诺收益：以上都是过程指标，不是收入保证</li>" +
+        "<li>最大风险：" + dir.risk + "</li><li>止损线：" + dir.stop + "</li>";
+
+      const ru = res.runnerUp, rd = DIRECTIONS[ru.id];
+      $("backupText").textContent = "如果按 30 天路线做完、验收数字没到，就切到备选「方向 " + ru.id + " · " +
+        ru.name + "」（" + ru.score + " 分）：" + rd.fit + "。";
+
+      renderSponsor(res);
+    }
+
+    // 四门课按画像高亮一门：企业私教 > AI 零基础选 AI 课程 > 内容流量类选流量课 > 获客服务类选营销课 > 默认 AI 课程
+    function pickCourse(res) {
+      const a = answers, top = res.top.id;
+      if (a[4] === "D" || a[8] === "C" || a[13] === "B") return "corp";
+      if (a[15] === "A") return "ai";
+      if (["A", "B", "D", "F"].indexOf(top) >= 0) return "traffic";
+      if (["C", "E", "H"].indexOf(top) >= 0) return "mkt";
+      return "ai";
+    }
+
+    function renderSponsor(res) {
+      if (!SPONSOR.enabled) { $("sponsor").hidden = true; return; }
+      const pick = pickCourse(res);
+      $("courses").innerHTML = SPONSOR.courses.map(c => {
+        const match = c.id === pick;
+        return '<article class="course' + (match ? " match" : "") + '">' +
+          (match ? '<span class="pick">更贴合你的画像</span>' : "") +
+          "<p style='font-size:12px;color:#8A5A12;font-weight:700;margin-bottom:4px'>" + c.badge + "</p>" +
+          "<h4>" + c.name + "</h4><p>" + c.desc + "</p><p class='fit'>" + c.fit + "</p></article>";
+      }).join("");
+      $("contactLine").textContent = "了解方式：" + SPONSOR.contact;
+      $("sponsor").hidden = false;
+    }
+
+    function summary(res) {
+      const top = res.top, dir = DIRECTIONS[top.id], ru = res.runnerUp;
+      return ["我的 AI 方向问诊结果",
+        "主推：方向 " + top.id + " · " + top.name + "（" + top.score + " 分）",
+        "备选：方向 " + ru.id + " · " + ru.name,
+        "画像：" + res.profile.map(p => p.dim + " " + p.label).join(" / "),
+        "今晚第一步：" + dir.first,
+        "30 天路线：\n- " + dir.route.join("\n- "),
+        "止损线：" + dir.stop].join("\n");
+    }
+
+    function toast(msg) {
+      const t = $("toast"); t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    $("startBtn").addEventListener("click", () => { idx = 0; answers = []; renderQuestion(); show("quiz"); });
+    $("backBtn").addEventListener("click", () => { if (idx > 0) { idx -= 1; renderQuestion(); } });
+    $("againBtn").addEventListener("click", () => { idx = 0; answers = []; lastResult = null; renderQuestion(); show("quiz"); });
+    $("copyBtn").addEventListener("click", () => {
+      if (!lastResult) return;
+      const text = summary(lastResult);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast("已复制"), () => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    });
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("已复制"); } catch (e) { toast("复制失败，请长按选择"); }
+      document.body.removeChild(ta);
+    }
+  })();
+}
+</script>
+</body>
+</html>

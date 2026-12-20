@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+
+# 技能运行时记录
+.ai-teacher/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+
+# 本地敏感信息
+.env
+.env.*
+*.key
+*.pem
+
+# 临时文件
+out.mp4
+*.tmp
+*.log
+~$*
