@@ -69,10 +69,13 @@
 ## 30 秒安装
 
 ```bash
-# 方式一：克隆到客户端 skills 目录
+# 方式一：Skills CLI（推荐，Node ≥ 22.20）
+npx skills add dadhabi/ai-longge-skills --skill ai-teacher -g -y
+
+# 方式二：克隆到客户端 skills 目录
 git clone https://github.com/dadhabi/ai-longge-skills.git ~/.claude/skills/ai-teacher
 
-# 方式二：已经在本地有仓库的，复制过去
+# 方式三：已经在本地有仓库的，复制过去
 cp -r ai-longge-skills ~/.claude/skills/ai-teacher
 ```
 
