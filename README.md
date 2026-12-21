@@ -70,13 +70,13 @@
 
 ```bash
 # 方式一：Skills CLI（推荐，Node ≥ 22.20）
-npx skills add dadhabi/ai-longge-skills --skill ai-teacher -g -y
+npx skills add dadhabi/ai-teacher --skill ai-teacher -g -y
 
 # 方式二：克隆到客户端 skills 目录
-git clone https://github.com/dadhabi/ai-longge-skills.git ~/.claude/skills/ai-teacher
+git clone https://github.com/dadhabi/ai-teacher.git ~/.claude/skills/ai-teacher
 
 # 方式三：已经在本地有仓库的，复制过去
-cp -r ai-longge-skills ~/.claude/skills/ai-teacher
+cp -r ai-teacher ~/.claude/skills/ai-teacher
 ```
 
 WorkBuddy 用户把文件夹复制到 `~/.workbuddy/skills/ai-teacher/`。需要 Node ≥ 22.20 才能用 `npx skills`；手动复制无此限制。

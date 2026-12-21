@@ -29,9 +29,9 @@ Acceptance has three tiers: must pass / suggested improvement / advanced challen
 ## Install
 
 ```bash
-npx skills add dadhabi/ai-longge-skills --skill ai-teacher -g -y
+npx skills add dadhabi/ai-teacher --skill ai-teacher -g -y
 # or
-git clone https://github.com/dadhabi/ai-longge-skills.git ~/.claude/skills/ai-teacher
+git clone https://github.com/dadhabi/ai-teacher.git ~/.claude/skills/ai-teacher
 ```
 
 Open a new session and say "给我做一次 AI 学习诊断" ("give me an AI learning diagnosis") or just describe the real task you want AI to help with.
